@@ -11,8 +11,8 @@ final class FirebaseAuthPlugin extends AuthPlugin {
   String? _accessToken;
   String? _refreshToken;
 
-  FirebaseAuthPlugin()
-      : _firebaseAuth = fb.FirebaseAuth.instance,
+  FirebaseAuthPlugin({fb.FirebaseAuth? firebaseAuth})
+      : _firebaseAuth = firebaseAuth ?? fb.FirebaseAuth.instance,
         super(title: 'Firebase Auth Plugin', name: 'vyuh.plugin.auth.firebase');
 
   @override

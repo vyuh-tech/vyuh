@@ -3,6 +3,7 @@ import { BsLightningCharge as Icon } from 'react-icons/bs';
 import { FeatureDescriptor, PluginSchemaBuilder } from '../feature-descriptor';
 import { flatMap, uniqueId } from 'lodash-es';
 import { buildGroupsFromFeatureDescriptors } from './util';
+import { copySchema } from './copy-schema';
 
 export class AnalyticsPluginSchemaBuilder extends PluginSchemaBuilder {
   constructor() {
@@ -37,10 +38,10 @@ export class AnalyticsPluginSchemaBuilder extends PluginSchemaBuilder {
   });
 
   build(descriptors: FeatureDescriptor[]): SchemaTypeDefinition[] {
-    const schema = this.schema as any;
+    const schema = copySchema(this.schema) as any;
 
     const field = schema.fields.find((f: any) => f.name === 'contexts');
-    field.of = flatMap(descriptors, (d) => d.analyticsContexts);
+    field.of = copySchema(flatMap(descriptors, (d) => d.analyticsContexts));
     field.options.insertMenu.groups = buildGroupsFromFeatureDescriptors(
       descriptors,
       (d) => d.analyticsContexts.map((x) => x.name),

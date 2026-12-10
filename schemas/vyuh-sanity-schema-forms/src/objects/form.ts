@@ -7,7 +7,7 @@ import {
   SchemaItem,
 } from '@vyuh/sanity-schema-core';
 import { SiReacthookform as Icon } from 'react-icons/si';
-import { flatMap } from 'lodash';
+import { flatMap } from 'lodash-es';
 
 export class FormDescriptor extends ContentDescriptor {
   static schemaType = 'vyuh.form';

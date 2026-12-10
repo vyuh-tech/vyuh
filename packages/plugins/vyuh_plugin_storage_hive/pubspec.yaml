@@ -19,8 +19,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  hive_ce: ^2.9.0
-  hive_ce_flutter: ^2.2.0
+  hive_ce: ^2.25.0
+  hive_ce_flutter: ^2.6.2
   vyuh_core: ^3.5.0
 
 dev_dependencies:

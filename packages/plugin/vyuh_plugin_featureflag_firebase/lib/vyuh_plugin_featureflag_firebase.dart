@@ -9,25 +9,36 @@ import 'package:vyuh_core/vyuh_core.dart';
 
 final class FirebaseFeatureFlagPlugin
     extends FeatureFlagPlugin<RemoteConfigSettings, dynamic> {
-  FirebaseFeatureFlagPlugin({required super.settings})
-      : super(
-            name: 'vyuh.plugin.featureflag.firebase',
-            title: 'Firebase Feature Flag Plugin');
+  final FirebaseRemoteConfig? _remoteConfig;
+
+  FirebaseFeatureFlagPlugin({
+    required super.settings,
+    FirebaseRemoteConfig? remoteConfig,
+  }) : _remoteConfig = remoteConfig,
+       super(
+         name: 'vyuh.plugin.featureflag.firebase',
+         title: 'Firebase Feature Flag Plugin',
+       );
+
+  FirebaseRemoteConfig get _client =>
+      _remoteConfig ?? FirebaseRemoteConfig.instance;
 
   @override
   Future<bool> getBool(String featureName, {bool defaultValue = false}) async {
     try {
-      return FirebaseRemoteConfig.instance.getBool(featureName);
+      return _client.getBool(featureName);
     } catch (e) {
       return defaultValue;
     }
   }
 
   @override
-  Future<double> getDouble(String featureName,
-      {double defaultValue = 0.0}) async {
+  Future<double> getDouble(
+    String featureName, {
+    double defaultValue = 0.0,
+  }) async {
     try {
-      return FirebaseRemoteConfig.instance.getDouble(featureName);
+      return _client.getDouble(featureName);
     } catch (e) {
       return defaultValue;
     }
@@ -36,17 +47,19 @@ final class FirebaseFeatureFlagPlugin
   @override
   Future<int> getInt(String featureName, {int defaultValue = 0}) async {
     try {
-      return FirebaseRemoteConfig.instance.getInt(featureName);
+      return _client.getInt(featureName);
     } catch (e) {
       return defaultValue;
     }
   }
 
   @override
-  Future<Map<String, dynamic>> getJson(String featureName,
-      {Map<String, dynamic> defaultValue = const {}}) async {
+  Future<Map<String, dynamic>> getJson(
+    String featureName, {
+    Map<String, dynamic> defaultValue = const {},
+  }) async {
     try {
-      final value = FirebaseRemoteConfig.instance.getString(featureName);
+      final value = _client.getString(featureName);
       return jsonDecode(value);
     } catch (e) {
       return defaultValue;
@@ -54,10 +67,12 @@ final class FirebaseFeatureFlagPlugin
   }
 
   @override
-  Future<String> getString(String featureName,
-      {String defaultValue = ''}) async {
+  Future<String> getString(
+    String featureName, {
+    String defaultValue = '',
+  }) async {
     try {
-      final value = FirebaseRemoteConfig.instance.getString(featureName);
+      final value = _client.getString(featureName);
       if (value.isEmpty) {
         return defaultValue;
       }
@@ -71,13 +86,13 @@ final class FirebaseFeatureFlagPlugin
   @override
   Future<void> init() async {
     try {
-      await FirebaseRemoteConfig.instance.setConfigSettings(settings);
-      unawaited(FirebaseRemoteConfig.instance.fetchAndActivate());
+      await _client.setConfigSettings(settings);
+      unawaited(_client.fetchAndActivate());
 
       // onConfigUpdated is not supported on Web
       if (kIsWeb == false) {
-        FirebaseRemoteConfig.instance.onConfigUpdated.listen((data) {
-          unawaited(FirebaseRemoteConfig.instance.fetchAndActivate());
+        _client.onConfigUpdated.listen((data) {
+          unawaited(_client.fetchAndActivate());
         });
       }
     } catch (error, stackTrace) {
@@ -92,12 +107,12 @@ final class FirebaseFeatureFlagPlugin
 
   @override
   Future<void> refresh() {
-    return FirebaseRemoteConfig.instance.fetchAndActivate();
+    return _client.fetchAndActivate();
   }
 
   @override
   Future<void> setDefaults(Map<String, dynamic> defaults) {
-    return FirebaseRemoteConfig.instance.setDefaults(defaults);
+    return _client.setDefaults(defaults);
   }
 
   @override

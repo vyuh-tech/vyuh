@@ -1,8 +1,11 @@
 import { set, StringInputProps, unset, useClient } from 'sanity';
 import { ReactElement, useCallback, useEffect, useState } from 'react';
-import { Autocomplete, Box, Card, Flex, Stack, Text } from '@sanity/ui';
-import { DocumentIcon, SearchIcon, LinkIcon } from '@sanity/icons';
-import uniqBy from 'lodash-es/uniqBy';
+import { Box, Card, Flex, Stack, Text } from '@sanity/ui';
+import { Autocomplete } from '@sanity/ui/autocomplete';
+import { DocumentIcon } from '@sanity/icons/Document';
+import { LinkIcon } from '@sanity/icons/Link';
+import { SearchIcon } from '@sanity/icons/Search';
+import { uniqBy } from 'lodash-es';
 
 const clientOptions = {
   apiVersion: '2024-10-01',

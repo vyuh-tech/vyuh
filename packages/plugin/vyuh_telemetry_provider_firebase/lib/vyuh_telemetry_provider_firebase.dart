@@ -18,14 +18,30 @@ final class FirebaseTelemetryProvider implements TelemetryProvider {
   String get description =>
       'Firebase Telemetry using using firebase_analytics, firebase_performance and firebase_crashlytics';
 
-  FirebaseTelemetryProvider();
+  final FirebaseCrashlytics? _crashlytics;
+  final fb.FirebasePerformance? _performance;
+
+  FirebaseTelemetryProvider({
+    FirebaseCrashlytics? crashlytics,
+    fb.FirebasePerformance? performance,
+  }) : _crashlytics = crashlytics,
+       _performance = performance;
+
+  FirebaseCrashlytics get _crashes =>
+      _crashlytics ?? FirebaseCrashlytics.instance;
+
+  fb.FirebasePerformance get _tracer =>
+      _performance ?? fb.FirebasePerformance.instance;
 
   @override
-  Future<Trace> startTrace(String name, String operation,
-      {LogLevel? level}) async {
-    final trace = fb.FirebasePerformance.instance.newTrace('$name:$operation');
+  Future<Trace> startTrace(
+    String name,
+    String operation, {
+    LogLevel? level,
+  }) async {
+    final trace = _tracer.newTrace('$name:$operation');
 
-    return _FirebaseTrace(trace, level ?? LogLevel.info);
+    return _FirebaseTrace(trace, level ?? LogLevel.info, _tracer);
   }
 
   @override
@@ -36,41 +52,46 @@ final class FirebaseTelemetryProvider implements TelemetryProvider {
   @override
   Future<void> init() async {
     FlutterError.onError = (errorDetails) {
-      FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
+      _crashes.recordFlutterFatalError(errorDetails);
     };
 
     // Pass all uncaught asynchronous errors that aren't handled by the Flutter framework to Crashlytics
     PlatformDispatcher.instance.onError = (error, stack) {
-      FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+      _crashes.recordError(error, stack, fatal: true);
       return true;
     };
   }
 
   @override
-  Future<void> reportError(exception,
-      {StackTrace? stackTrace,
-      Map<String, dynamic>? params,
-      bool fatal = false}) {
-    return FirebaseCrashlytics.instance
-        .recordError(exception, stackTrace, fatal: fatal);
+  Future<void> reportError(
+    exception, {
+    StackTrace? stackTrace,
+    Map<String, dynamic>? params,
+    bool fatal = false,
+  }) {
+    return _crashes.recordError(exception, stackTrace, fatal: fatal);
   }
 
   @override
-  Future<void> reportFlutterError(FlutterErrorDetails details,
-          {bool fatal = false}) =>
-      FirebaseCrashlytics.instance.recordFlutterError(details, fatal: fatal);
+  Future<void> reportFlutterError(
+    FlutterErrorDetails details, {
+    bool fatal = false,
+  }) => _crashes.recordFlutterError(details, fatal: fatal);
 
   @override
-  Future<void> reportMessage(String message,
-          {Map<String, dynamic>? params, LogLevel? level}) =>
-      FirebaseCrashlytics.instance.log(message);
+  Future<void> reportMessage(
+    String message, {
+    Map<String, dynamic>? params,
+    LogLevel? level,
+  }) => _crashes.log(message);
 }
 
 final class _FirebaseTrace extends Trace {
   final fb.Trace trace;
   final LogLevel level;
+  final fb.FirebasePerformance performance;
 
-  _FirebaseTrace(this.trace, this.level) {
+  _FirebaseTrace(this.trace, this.level, this.performance) {
     unawaited(trace.start());
   }
 
@@ -94,10 +115,13 @@ final class _FirebaseTrace extends Trace {
   Future<void> stop() => trace.stop();
 
   @override
-  Future<Trace> startChild(String name, String operation,
-      {LogLevel? level}) async {
-    final trace = fb.FirebasePerformance.instance.newTrace('$name:$operation');
+  Future<Trace> startChild(
+    String name,
+    String operation, {
+    LogLevel? level,
+  }) async {
+    final trace = performance.newTrace('$name:$operation');
 
-    return _FirebaseTrace(trace, level ?? LogLevel.info);
+    return _FirebaseTrace(trace, level ?? LogLevel.info, performance);
   }
 }

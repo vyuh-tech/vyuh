@@ -15,7 +15,8 @@
     "docs": "bun run --filter vyuh-docs dev",
     "docs:build": "bun run --filter vyuh-docs build",
     "studio:packages": "node tools/build_sanity_packages.mjs",
-    "studio:compat": "node tools/test_sanity_compat.mjs"
+    "studio:compat": "node tools/test_sanity_compat.mjs",
+    "studio:check-sources": "tsc --ignoreConfig --noEmit --skipLibCheck --strict --module ESNext --moduleResolution Bundler --target ES2022 --jsx react-jsx schemas/vyuh-sanity-schema-system/src/components/PathInput.tsx schemas/vyuh-sanity-tool-explorer/src/index.tsx"
   },
   "keywords": [],
   "author": {
@@ -25,17 +26,20 @@
   },
   "license": "FSL",
   "devDependencies": {
-    "all-contributors-cli": "^6.26.1",
-    "prettier": "^3.9.9",
+    "prettier": "^3.10.2",
     "typescript": "6.0.3",
-    "wrangler": "4.145.0"
+    "wrangler": "4.172.1",
+    "@all-contributors/cli": "^7.2.0"
   },
   "dependencies": {
-    "@changesets/cli": "^3.0.3"
+    "@changesets/cli": "^3.1.0"
   },
   "trustedDependencies": [
     "@swc/core",
     "esbuild",
     "workerd"
-  ]
+  ],
+  "engines": {
+    "node": "^22.22.0 || ^24.11.0 || >=26.0.0"
+  }
 }

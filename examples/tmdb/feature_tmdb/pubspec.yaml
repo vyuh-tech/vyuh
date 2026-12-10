@@ -11,12 +11,12 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  go_router: ^18.0.1
+  go_router: ^18.2.0
   json_annotation: ^4.9.0
 
   intl: ^0.20.2
   mobx: ^2.3.0+1
-  cached_network_image: ^4.0.0
+  cached_network_image: ^4.1.1
   collection: ^1.18.0
   flutter_mobx: ^2.2.0+2
   flutter_sanity_portable_text: ^2.3.0
@@ -38,15 +38,15 @@ dependencies:
   easy_debounce: ^2.0.3
   smooth_page_indicator: ^3.0.0
 
-  material_ui: ^1.1.0
-  cupertino_ui: ^1.0.1
+  material_ui: ^1.13.0
+  cupertino_ui: ^1.1.8
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
-  build_runner: ^2.4.6
+  build_runner: ^2.16.2
   json_serializable: ^6.7.1
-  mockito: ^5.4.4
+  mockito: ^5.9.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
