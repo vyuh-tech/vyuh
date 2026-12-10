@@ -41,8 +41,7 @@ application. Do not force an override to install incompatible majors.
    Vyuh's registered renderer.
 3. Use a development dataset and a harmless sample document to verify the exact
    schema and rendering pair. The paired Flutter and Sanity features in
-   `examples/shopper`, `examples/waste`, `examples/wtt`, and
-   `examples/dental_studio` illustrate the split.
+   `examples/shopper`, `examples/waste`, and `examples/wtt` illustrate the split.
 
 ## Verify or publish a package set
 
