@@ -23,7 +23,7 @@ Start with [the content pipeline](/cms/content-pipeline), then implement [conten
 
 ## Set up authoring
 
-Use [Sanity setup](/cms/guides/setting-up-sanity) and [schema design](/cms/guides/designing-content-schemas) to keep authoring contracts aligned with your Dart models. [Previews](/cms/guides/content-previews), [live editing](/cms/guides/live-content-editing), and [Studio structure](/cms/guides/sanity-structure-plugin) cover the editing experience.
+Use [Sanity setup](/cms/guides/setting-up-sanity) and [schema design](/cms/guides/designing-content-schemas) to keep authoring contracts aligned with your Dart models. [Previews](/cms/guides/content-previews), [live editing](/cms/guides/live-content-editing), and [Studio structure](/cms/guides/sanity-structure-plugin) cover the editing experience. [Studio and Flutter together](/cms/guides/studio-and-flutter) shows how to build and verify the integrations from this repository.
 
 ## Choose the packages
 

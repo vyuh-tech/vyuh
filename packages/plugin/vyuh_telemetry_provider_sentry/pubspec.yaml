@@ -1,0 +1,25 @@
+name: vyuh_telemetry_provider_sentry
+description: Telemetry Provider for the Sentry Error tracking service
+resolution: workspace
+
+version: 1.5.0
+
+homepage: https://vyuh.tech
+repository: https://github.com/vyuh-tech/vyuh/tree/main/packages/plugin/vyuh_telemetry_provider_sentry
+publish_to: none
+
+environment:
+  sdk: '>=3.6.0 <4.0.0'
+  flutter: ">=1.17.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  vyuh_core: ^3.5.0
+  sentry_flutter: ^9.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+

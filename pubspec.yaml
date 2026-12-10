@@ -37,6 +37,18 @@ workspace:
   - apps/content_explorer
   - apps/content_widget_demo
   - apps/vyuh_demo
+  - examples/shopper/feature_shopper
+  - examples/waste/feature_waste
+  - examples/wtt/feature_wtt
+  - packages/plugin/vyuh_analytics_provider_firebase
+  - packages/plugin/vyuh_content_provider_localsanity
+  - packages/plugin/vyuh_content_provider_multi
+  - packages/plugin/vyuh_plugin_auth_firebase
+  - packages/plugin/vyuh_plugin_featureflag_firebase
+  - packages/plugin/vyuh_telemetry_provider_firebase
+  - packages/plugin/vyuh_telemetry_provider_sentry
+  - packages/vyuh_extension_script
+  - packages/vyuh_feature_coachmarks
 
 environment:
   sdk: '>=3.14.0 <4.0.0'

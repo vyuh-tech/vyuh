@@ -1,7 +1,7 @@
 name: vyuh_project
 description: A brick that sets up a new project with the Vyuh Framework.
 
-repository: https://github.com/vyuh-tech/vyuh_packages
+repository: https://github.com/vyuh-tech/vyuh
 
 version: 1.0.0
 

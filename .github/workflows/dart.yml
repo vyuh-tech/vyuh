@@ -86,3 +86,26 @@ jobs:
           flags: ${{ matrix.package }}
           files: ${{ matrix.path }}/${{ matrix.package }}/coverage/lcov.info
           slug: vyuh-tech/vyuh
+
+  imported-integrations:
+    name: Imported Flutter integrations and examples
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.0'
+          channel: stable
+      - name: Resolve workspace using the committed lock
+        run: flutter pub get --enforce-lockfile
+      - name: Analyze imported integrations and examples
+        shell: bash
+        run: |
+          for package in packages/plugin/* packages/vyuh_extension_script packages/vyuh_feature_coachmarks \
+            examples/shopper/feature_shopper \
+            examples/waste/feature_waste examples/wtt/feature_wtt; do
+            dart analyze --no-fatal-warnings "$package"
+          done
+      - name: Read and query a synthetic LocalSanity fixture
+        working-directory: packages/plugin/vyuh_content_provider_localsanity
+        run: flutter test --no-pub test/vyuh_plugin_content_localsanity_test.dart

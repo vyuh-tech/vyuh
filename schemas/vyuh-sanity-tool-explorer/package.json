@@ -1,0 +1,29 @@
+{
+  "name": "@vyuh/sanity-tool-explorer",
+  "version": "2.0.6",
+  "description": "",
+  "main": "src/index.tsx",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vyuh-tech/vyuh.git"
+  },
+  "dependencies": {
+    "@sanity/icons": "^3.7.4",
+    "@sanity/ui": "^3.1.8"
+  },
+  "private": true,
+  "devDependencies": {
+    "sanity": "7.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "peerDependencies": {
+    "sanity": "^6.28.0 || ^7.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "type": "module"
+}

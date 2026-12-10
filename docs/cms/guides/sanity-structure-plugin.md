@@ -35,12 +35,17 @@ flowchart LR
 
 ## Installation
 
-Install the plugin package in your Sanity Studio project:
+Install the released plugin package in your Sanity Studio project. Use the
+[workspace demo](/cms/guides/studio-and-flutter) for unpublished changes.
 
 ```bash
 cd my-sanity-studio
 pnpm add @vyuh/sanity-plugin-structure
 ```
+
+Install `@sanity/vision` at the same version as your host `sanity` package;
+for example, Studio 7.0.0 should use Vision 7.0.0. The reusable plugin relies
+on the host to supply both.
 
 Install the core schema package in your features:
 
