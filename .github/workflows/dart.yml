@@ -6,6 +6,7 @@
 name: Dart
 
 on:
+  workflow_dispatch:
   push:
     branches: [ "main" ]
   pull_request:
@@ -78,6 +79,15 @@ jobs:
         if: matrix.test
         run: dart --packages=.dart_tool/package_config.json tools/melos.dart exec --scope="${{ matrix.package }}" -- flutter test --coverage
 
+      - name: Save package LCOV report
+        if: matrix.test
+        uses: actions/upload-artifact@v4
+        with:
+          name: lcov-${{ matrix.package }}
+          path: ${{ matrix.path }}/${{ matrix.package }}/coverage/lcov.info
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Upload coverage reports to Codecov
         if: matrix.test
         uses: codecov/codecov-action@v4.0.1
@@ -86,6 +96,10 @@ jobs:
           flags: ${{ matrix.package }}
           files: ${{ matrix.path }}/${{ matrix.package }}/coverage/lcov.info
           slug: vyuh-tech/vyuh
+          disable_search: true
+          # Do not silently lose the baseline when a trusted upload fails.
+          # Fork PRs may not have a Codecov credential.
+          fail_ci_if_error: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
 
   imported-integrations:
     name: Imported Flutter integrations and examples (${{ matrix.flutter }})
