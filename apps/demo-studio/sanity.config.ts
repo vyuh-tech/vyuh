@@ -10,6 +10,11 @@ import { wonderous } from 'wonderous-sanity-schema';
 import { puzzles } from 'puzzles-sanity-schema';
 import { misc } from 'misc-sanity-schema';
 import { conference } from 'conference-sanity-schema';
+import { forms } from '@vyuh/sanity-schema-forms';
+import { coachmarks } from '@vyuh/sanity-schema-coachmarks';
+import { shopper } from 'sanity-schema-shopper';
+import { wtt } from 'sanity-schema-wtt';
+import { schema as waste } from 'sanity-schema-waste';
 
 export default defineConfig([
   {
@@ -33,6 +38,11 @@ export default defineConfig([
           puzzles,
           misc,
           conference,
+          forms,
+          coachmarks,
+          shopper,
+          wtt,
+          waste,
         ],
       }),
     ],

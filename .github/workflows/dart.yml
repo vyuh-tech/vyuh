@@ -6,10 +6,11 @@
 name: Dart
 
 on:
+  workflow_dispatch:
   push:
     branches: [ "main" ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ "main", "codex/consolidate-vyuh-studio-packages" ]
 
 jobs:
   build:
@@ -78,6 +79,15 @@ jobs:
         if: matrix.test
         run: dart --packages=.dart_tool/package_config.json tools/melos.dart exec --scope="${{ matrix.package }}" -- flutter test --coverage
 
+      - name: Save package LCOV report
+        if: matrix.test
+        uses: actions/upload-artifact@v4
+        with:
+          name: lcov-${{ matrix.package }}
+          path: ${{ matrix.path }}/${{ matrix.package }}/coverage/lcov.info
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Upload coverage reports to Codecov
         if: matrix.test
         uses: codecov/codecov-action@v4.0.1
@@ -86,3 +96,52 @@ jobs:
           flags: ${{ matrix.package }}
           files: ${{ matrix.path }}/${{ matrix.package }}/coverage/lcov.info
           slug: vyuh-tech/vyuh
+          disable_search: true
+          # Do not silently lose the baseline when a trusted upload fails.
+          # Fork PRs may not have a Codecov credential.
+          fail_ci_if_error: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+
+  imported-integrations:
+    name: Imported Flutter integrations and examples (${{ matrix.flutter }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        flutter: ['3.50.0', '3.50.2']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ matrix.flutter }}
+          channel: stable
+      - name: Resolve workspace using the committed lock
+        run: flutter pub get --enforce-lockfile
+      - name: Analyze imported integrations and examples
+        shell: bash
+        run: |
+          set -euo pipefail
+          for package in packages/plugin/* packages/vyuh_extension_script packages/vyuh_feature_coachmarks \
+            examples/shopper/feature_shopper \
+            examples/waste/feature_waste examples/wtt/feature_wtt; do
+            dart analyze --no-fatal-warnings "$package"
+          done
+      - name: Run imported integration and example smoke tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          for package in \
+            packages/plugin/vyuh_analytics_provider_firebase \
+            packages/plugin/vyuh_content_provider_localsanity \
+            packages/plugin/vyuh_content_provider_multi \
+            packages/plugin/vyuh_plugin_auth_firebase \
+            packages/plugin/vyuh_plugin_featureflag_firebase \
+            packages/plugin/vyuh_telemetry_provider_firebase \
+            packages/plugin/vyuh_telemetry_provider_sentry \
+            packages/vyuh_extension_script packages/vyuh_feature_coachmarks \
+            examples/shopper/feature_shopper examples/waste/feature_waste \
+            examples/wtt/feature_wtt; do
+            (cd "$package" && flutter test --no-pub)
+          done
+      - name: Exercise the local content demo widget flow
+        working-directory: apps/content_widget_demo
+        run: flutter test --no-pub test/upgrade_smoke_test.dart

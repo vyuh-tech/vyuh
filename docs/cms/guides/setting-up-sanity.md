@@ -53,17 +53,18 @@ schema package.
 
 ## 2. Configure the Studio
 
-Add the following dependencies to your `package.json` and run `pnpm install`:
+Install the compatible Vyuh package set together. These commands assume
+the coordinated Studio 6/7-compatible Vyuh packages have been published; to try
+the repository version before publication, use the
+[workspace demo](/cms/guides/studio-and-flutter).
 
-```json5
-{
-  dependencies: {
-    '@vyuh/sanity-plugin-structure': '^1.16.2',
-    '@vyuh/sanity-schema-core': '^1.16.2',
-    '@vyuh/sanity-schema-system': '^1.16.2',
-  },
-}
+```sh
+pnpm add @vyuh/sanity-plugin-structure @vyuh/sanity-schema-core @vyuh/sanity-schema-system
 ```
+
+Install `@sanity/vision` at the same version as your host `sanity` package.
+The supported Studio baselines are 6.28 and 7. The Studio hosts React and
+React DOM; keep their versions aligned with the Studio's peer requirements.
 
 Update the `sanity.config.ts` file:
 
@@ -98,7 +99,7 @@ export default defineConfig([
 It takes an array of `FeatureDescriptor` instances that represent the features
 of your application. Each `FeatureDescriptor` contributes a set of content
 schemas available on the Studio. It also includes the standard Sanity plugins
-such as the _Structure_, _Vision_, and _Media_ plugins.
+_Structure_ and _Vision_.
 :::
 
 Now run the project with `pnpm dev`. Your studio should include the standard

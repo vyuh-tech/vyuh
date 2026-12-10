@@ -1,0 +1,65 @@
+{
+  "name": "@vyuh/sanity-schema-forms",
+  "version": "2.0.6",
+  "description": "Schemas for using Forms and FormFields with the Vyuh Framework",
+  "private": false,
+  "homepage": "https://vyuh.tech",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vyuh-tech/vyuh"
+  },
+  "bugs": {
+    "url": "https://github.com/vyuh-tech/vyuh/issues"
+  },
+  "type": "module",
+  "author": {
+    "name": "Pavan Podila",
+    "url": "https://vyuh.tech"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@vyuh/sanity-schema-core": "^2.0.6",
+    "@vyuh/sanity-schema-system": "^2.0.6",
+    "react-icons": "^5.7.0",
+    "lodash-es": "^4.18.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@typescript-eslint/eslint-plugin": "^8.75.0",
+    "@typescript-eslint/parser": "^8.75.0",
+    "eslint": "^10.16.0",
+    "tsup": "^9.0.0",
+    "typescript": "6.0.3",
+    "sanity": "7.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "@types/lodash-es": "^4.17.12"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^6.28.0 || ^7.0.0"
+  },
+  "scripts": {
+    "build": "tsup"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.21"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts"
+}

@@ -1,0 +1,39 @@
+name: Sanity Studio compatibility
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SANITY_STUDIO_TELEMETRY_DISABLED: "1"
+
+jobs:
+  packed-studio:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        studio: ['6.28.0', '6.28.1', '7.0.0']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.5'
+      - name: Resolve and build Vyuh packages
+        run: |
+          bun install --frozen-lockfile
+          bun run studio:check-sources
+          bun run studio:packages
+      - name: Build the repository demo Studio
+        if: matrix.studio == '7.0.0'
+        run: bun run --cwd apps/demo-studio build
+      - name: Smoke-test packed packages, schema extraction, and Studio build
+        env:
+          STUDIO_VERSION: ${{ matrix.studio }}
+        run: bun run studio:compat "$STUDIO_VERSION"

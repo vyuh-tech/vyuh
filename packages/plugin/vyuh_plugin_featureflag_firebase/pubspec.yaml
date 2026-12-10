@@ -1,0 +1,35 @@
+name: vyuh_plugin_featureflag_firebase
+description: Feature Flag plugin that integrates Firebase Remote Config
+resolution: workspace
+
+version: 1.2.1
+
+homepage: https://vyuh.tech
+repository: https://github.com/vyuh-tech/vyuh/tree/main/packages/plugin/vyuh_plugin_featureflag_firebase
+publish_to: none
+
+topics:
+  - vyuh
+  - plugin
+  - feature-flag
+  - firebase
+  - remote-config
+
+
+environment:
+  sdk: '>=3.6.0 <4.0.0'
+  flutter: ">=1.17.0"
+
+dependencies:
+  firebase_analytics: ^13.1.0
+  firebase_remote_config: ^7.1.0
+  flutter:
+    sdk: flutter
+  vyuh_core: ^3.5.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:

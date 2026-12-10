@@ -1,0 +1,40 @@
+name: vyuh_extension_script
+description: A scripting extension for the Vyuh Framework that allows you to invoke JavaScript-based actions
+resolution: workspace
+
+version: 1.3.3
+homepage: https://vyuh.tech
+
+repository: https://github.com/vyuh-tech/vyuh/tree/main/packages/vyuh_extension_script
+publish_to: none
+
+topics:
+  - vyuh
+  - extension
+  - script
+  - system
+
+environment:
+  sdk: '>=3.6.0 <4.0.0'
+  flutter: '>=3.16.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_js: ^0.8.0
+  vyuh_core: ^3.5.0
+  vyuh_extension_content: ^3.1.0
+  json_annotation: ^4.8.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  json_serializable: ^6.7.1
+  build_runner: ^2.16.2
+
+# For information on the generic Dart part of this file, see the
+# following page: https://dart.dev/tools/pub/pubspec
+
+# The following section is specific to Flutter packages.
+flutter:

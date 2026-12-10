@@ -1,0 +1,25 @@
+name: vyuh_content_provider_multi
+description: A Multi Content Provider that is able to multiplex across a set of providers
+resolution: workspace
+
+version: 1.2.1
+homepage: https://vyuh.tech
+repository: https://github.com/vyuh-tech/vyuh/tree/main/packages/plugin/vyuh_content_provider_multi
+publish_to: none
+
+environment:
+  sdk: '>=3.6.0 <4.0.0'
+  flutter: '>=3.16.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  vyuh_core: ^3.5.0
+  vyuh_extension_content: ^3.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:

@@ -2,10 +2,25 @@
   "$schema": "https://unpkg.com/@changesets/config@3.0.0/schema.json",
   "changelog": "@changesets/cli/changelog",
   "commit": false,
-  "fixed": [["@vyuh/*"]],
+  "fixed": [
+    [
+      "@vyuh/sanity-plugin-structure",
+      "@vyuh/sanity-schema-auth",
+      "@vyuh/sanity-schema-coachmarks",
+      "@vyuh/sanity-schema-core",
+      "@vyuh/sanity-schema-forms",
+      "@vyuh/sanity-schema-onboarding",
+      "@vyuh/sanity-schema-system"
+    ]
+  ],
   "linked": [],
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": ["*-sanity-schema", "demo-studio"]
+  "ignore": [
+    "*-sanity-schema",
+    "sanity-schema-*",
+    "@vyuh/sanity-tool-explorer",
+    "demo-studio"
+  ]
 }
