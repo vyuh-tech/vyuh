@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        studio: ['6.28.0', '7.0.0']
+        studio: ['6.28.0', '6.28.1', '7.0.0']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -32,7 +32,7 @@ jobs:
       - name: Build the repository demo Studio
         if: matrix.studio == '7.0.0'
         run: bun run --cwd apps/demo-studio build
-      - name: Pack candidates, validate schemas, and build Studio
+      - name: Smoke-test packed packages, schema extraction, and Studio build
         env:
           STUDIO_VERSION: ${{ matrix.studio }}
         run: bun run studio:compat "$STUDIO_VERSION"

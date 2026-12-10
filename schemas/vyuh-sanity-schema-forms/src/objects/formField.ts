@@ -6,7 +6,7 @@ import {
 import { defineField, defineType, Schema, SchemaTypeDefinition } from 'sanity';
 import { MdKeyboard as Icon } from 'react-icons/md';
 import React from 'react';
-import { flatMap } from 'lodash';
+import { flatMap } from 'lodash-es';
 
 export abstract class FormFieldDescriptor extends ContentDescriptor {
   validations: SchemaTypeDefinition[] = [];

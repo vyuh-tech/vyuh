@@ -8,8 +8,8 @@
     "url": "https://github.com/vyuh-tech/vyuh.git"
   },
   "dependencies": {
-    "@sanity/icons": "^3.7.4",
-    "@sanity/ui": "^3.1.8"
+    "@sanity/icons": "^5.4.1",
+    "@sanity/ui": "^4.4.16"
   },
   "private": true,
   "devDependencies": {
@@ -23,7 +23,7 @@
     "react-dom": "^19.3.1"
   },
   "engines": {
-    "node": ">=22.12"
+    "node": ">=22.21"
   },
   "type": "module"
 }

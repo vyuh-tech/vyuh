@@ -3,6 +3,7 @@ import { BsLightningCharge as Icon } from 'react-icons/bs';
 import { FeatureDescriptor, PluginSchemaBuilder } from '../feature-descriptor';
 import { flatMap } from 'lodash-es';
 import { buildGroupsFromFeatureDescriptors } from './util';
+import { copySchema } from './copy-schema';
 
 function addField(config: SchemaTypeDefinition) {
   // @ts-ignore
@@ -63,13 +64,13 @@ export class ActionPluginSchemaBuilder extends PluginSchemaBuilder {
   });
 
   build(descriptors: FeatureDescriptor[]): SchemaTypeDefinition[] {
-    const schema = this.schema as any;
+    const schema = copySchema(this.schema) as any;
 
     const field = schema.fields.find((f: any) => f.name === 'configurations');
 
     const actionConfigs = flatMap(descriptors, (d) => d.actions);
 
-    field.of = actionConfigs.map((config) => addField(config));
+    field.of = actionConfigs.map((config) => addField(copySchema(config)));
 
     field.options.insertMenu.groups = buildGroupsFromFeatureDescriptors(
       descriptors,

@@ -3,6 +3,7 @@ import { BsSignpostSplit as Icon } from 'react-icons/bs';
 import { FeatureDescriptor, PluginSchemaBuilder } from '../feature-descriptor';
 import { flatMap } from 'lodash-es';
 import { buildGroupsFromFeatureDescriptors } from './util';
+import { copySchema } from './copy-schema';
 
 export class ConditionPluginSchemaBuilder extends PluginSchemaBuilder {
   constructor() {
@@ -31,10 +32,10 @@ export class ConditionPluginSchemaBuilder extends PluginSchemaBuilder {
   });
 
   build(descriptors: FeatureDescriptor[]): SchemaTypeDefinition[] {
-    const schema = this.schema as any;
+    const schema = copySchema(this.schema) as any;
 
     const field = schema.fields.find((f: any) => f.name === 'configuration');
-    field.of = flatMap(descriptors, (d) => d.conditions);
+    field.of = copySchema(flatMap(descriptors, (d) => d.conditions));
     field.options.insertMenu.groups = buildGroupsFromFeatureDescriptors(
       descriptors,
       (d) => d.conditions.map((x) => x.name),

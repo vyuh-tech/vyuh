@@ -2,6 +2,7 @@ import { FeatureDescriptor, PluginSchemaBuilder } from '../feature-descriptor';
 import { SchemaTypeDefinition } from 'sanity';
 import { flatMap, groupBy, isEmpty, keys, some } from 'lodash-es';
 import { ContentSchemaModifier } from '../content-types';
+import { copySchema } from './copy-schema';
 
 export class ContentPluginSchemaBuilder extends PluginSchemaBuilder {
   constructor() {
@@ -35,7 +36,7 @@ export class ContentPluginSchemaBuilder extends PluginSchemaBuilder {
     return schemaBuilders.map((builder) => {
       const descriptors = contentsByType[builder.schemaType] ?? [];
 
-      let schema = builder.build(descriptors);
+      let schema = copySchema(builder.build(descriptors));
 
       for (let modifier of modifiers) {
         schema = modifier.modify(schema, descriptors, features);

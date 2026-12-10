@@ -5,7 +5,7 @@ import {
 } from '@vyuh/sanity-schema-core';
 import { defineField, defineType, SchemaTypeDefinition } from 'sanity';
 import { FaLayerGroup as Icon } from 'react-icons/fa6';
-import { flatMap } from 'lodash';
+import { flatMap } from 'lodash-es';
 
 export class StepFormDescriptor extends ContentDescriptor {
   static schemaType = 'vyuh.stepForm';
