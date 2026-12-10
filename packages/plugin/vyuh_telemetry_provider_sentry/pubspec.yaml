@@ -16,7 +16,7 @@ dependencies:
   flutter:
     sdk: flutter
   vyuh_core: ^3.5.0
-  sentry_flutter: ^9.1.0
+  sentry_flutter: ^10.7.0
 
 dev_dependencies:
   flutter_test:

@@ -17,7 +17,12 @@ final class FirebaseAnalyticsProvider implements AnalyticsProvider {
   String get description =>
       'Analytics Provider for Firebase. Uses firebase_analytics.';
 
-  FirebaseAnalyticsProvider();
+  final FirebaseAnalytics? _analytics;
+
+  FirebaseAnalyticsProvider({FirebaseAnalytics? analytics})
+    : _analytics = analytics;
+
+  FirebaseAnalytics get _client => _analytics ?? FirebaseAnalytics.instance;
 
   @override
   Future<void> dispose() {
@@ -31,20 +36,26 @@ final class FirebaseAnalyticsProvider implements AnalyticsProvider {
 
   @override
   Future<void> reportEvent(String name, {Map<String, dynamic>? params}) {
-    params?.removeWhere((key, value) => value == null);
-    final validParams = params?.cast<String, Object>();
+    final validParams = params == null
+        ? null
+        : <String, Object>{
+            for (final entry in params.entries)
+              if (entry.value != null) entry.key: entry.value as Object,
+          };
 
-    return FirebaseAnalytics.instance
-        .logEvent(name: name, parameters: validParams);
+    return _client.logEvent(name: name, parameters: validParams);
   }
 
   @override
-  Future<void> identifyUser(String userId,
-      {Map<String, dynamic>? traits}) async {}
+  Future<void> identifyUser(
+    String userId, {
+    Map<String, dynamic>? traits,
+  }) async {}
 
   @override
-  List<NavigatorObserver> get observers =>
-      [FirebaseAnalyticsObserver(analytics: FirebaseAnalytics.instance)];
+  List<NavigatorObserver> get observers => [
+    FirebaseAnalyticsObserver(analytics: _client),
+  ];
 
   @override
   Future<void> resetUser() async {}

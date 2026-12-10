@@ -22,8 +22,9 @@ final class MultiContentProvider extends ContentProvider {
     required this.defaultName,
     required this.resolver,
   }) : super(
-            name: 'vyuh.content.provider.multi',
-            title: 'Multi Content Provider') {
+         name: 'vyuh.content.provider.multi',
+         title: 'Multi Content Provider',
+       ) {
     assert(
       providers.containsKey(defaultName),
       'Plugins must include a key with the name: "$defaultName"',
@@ -50,41 +51,62 @@ final class MultiContentProvider extends ContentProvider {
   }
 
   @override
-  Future<List<T>?> fetchMultiple<T>(String query,
-          {required FromJsonConverter<T> fromJson,
-          Map<String, String>? queryParams,
-          bool useCache = true}) =>
-      this().fetchMultiple(query, fromJson: fromJson, queryParams: queryParams);
+  Future<List<T>?> fetchMultiple<T>(
+    String query, {
+    required FromJsonConverter<T> fromJson,
+    Map<String, String>? queryParams,
+    bool useCache = true,
+  }) => this().fetchMultiple(
+    query,
+    fromJson: fromJson,
+    queryParams: queryParams,
+    useCache: useCache,
+  );
 
   @override
-  Future<RouteBase?> fetchRoute(
-      {String? path, String? routeId, bool useCache = true}) {
+  Future<RouteBase?> fetchRoute({
+    String? path,
+    String? routeId,
+    bool useCache = true,
+  }) {
     final pluginName = resolver(path: path, routeId: routeId);
-    return this(pluginName).fetchRoute(path: path, routeId: routeId);
+    final provider = providers[pluginName] ?? this();
+    return provider.fetchRoute(
+      path: path,
+      routeId: routeId,
+      useCache: useCache,
+    );
   }
 
   @override
-  Future<T?> fetchSingle<T>(String query,
-          {required FromJsonConverter<T> fromJson,
-          Map<String, String>? queryParams,
-          bool useCache = true}) =>
-      this().fetchSingle(query, fromJson: fromJson, queryParams: queryParams);
+  Future<T?> fetchSingle<T>(
+    String query, {
+    required FromJsonConverter<T> fromJson,
+    Map<String, String>? queryParams,
+    bool useCache = true,
+  }) => this().fetchSingle(
+    query,
+    fromJson: fromJson,
+    queryParams: queryParams,
+    useCache: useCache,
+  );
 
   @override
-  ImageProvider? image(ImageReference imageRef,
-          {int? width,
-          int? height,
-          int? devicePixelRatio,
-          int? quality,
-          String? format}) =>
-      this().image(
-        imageRef,
-        width: width,
-        height: height,
-        devicePixelRatio: devicePixelRatio,
-        quality: quality,
-        format: format,
-      );
+  ImageProvider? image(
+    ImageReference imageRef, {
+    int? width,
+    int? height,
+    int? devicePixelRatio,
+    int? quality,
+    String? format,
+  }) => this().image(
+    imageRef,
+    width: width,
+    height: height,
+    devicePixelRatio: devicePixelRatio,
+    quality: quality,
+    format: format,
+  );
 
   @override
   Uri? fileUrl(FileReference fileRef) => this().fileUrl(fileRef);
@@ -97,7 +119,9 @@ final class MultiContentProvider extends ContentProvider {
       this().fieldValue(key, json);
 
   @override
-  Future<T?> fetchById<T>(String id,
-          {required FromJsonConverter<T> fromJson, bool useCache = true}) =>
-      this().fetchById(id, fromJson: fromJson);
+  Future<T?> fetchById<T>(
+    String id, {
+    required FromJsonConverter<T> fromJson,
+    bool useCache = true,
+  }) => this().fetchById(id, fromJson: fromJson, useCache: useCache);
 }

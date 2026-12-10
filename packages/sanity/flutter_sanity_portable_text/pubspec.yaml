@@ -29,10 +29,10 @@ dependencies:
   collection: ^1.18.0
   nanoid: ^1.0.0
 
-  material_ui: ^1.1.0
+  material_ui: ^1.13.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
   json_serializable: ^6.7.1
-  build_runner: ^2.4.6
+  build_runner: ^2.16.2

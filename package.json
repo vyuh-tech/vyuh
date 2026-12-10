@@ -15,7 +15,8 @@
     "docs": "bun run --filter vyuh-docs dev",
     "docs:build": "bun run --filter vyuh-docs build",
     "studio:packages": "node tools/build_sanity_packages.mjs",
-    "studio:compat": "node tools/test_sanity_compat.mjs"
+    "studio:compat": "node tools/test_sanity_compat.mjs",
+    "studio:check-sources": "tsc --ignoreConfig --noEmit --skipLibCheck --strict --module ESNext --moduleResolution Bundler --target ES2022 --jsx react-jsx schemas/vyuh-sanity-schema-system/src/components/PathInput.tsx schemas/vyuh-sanity-tool-explorer/src/index.tsx"
   },
   "keywords": [],
   "author": {

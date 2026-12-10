@@ -15,7 +15,8 @@
   "devDependencies": {
     "sanity": "7.0.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "@types/react": "^19.3.3"
   },
   "peerDependencies": {
     "sanity": "^6.28.0 || ^7.0.0",

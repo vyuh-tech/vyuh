@@ -23,17 +23,17 @@ dependencies:
 
   collection: ^1.18.0
   flutter_mobx: ^2.2.0+2
-  go_router: ^18.1.2
+  go_router: ^18.2.0
   mobx: ^2.3.0+1
   get_it: ^9.0.5
   shared_preferences: ^2.3.3
   http: ^1.2.1
   retry: ^3.1.2
-  flutter_dotenv: ^6.0.0
+  flutter_dotenv: ^6.0.2
   event_bus: ^2.0.1
 
-  material_ui: ^1.1.0
-  cupertino_ui: ^1.0.1
+  material_ui: ^1.13.0
+  cupertino_ui: ^1.1.8
 dev_dependencies:
   flutter_test:
     sdk: flutter

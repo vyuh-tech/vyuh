@@ -28,6 +28,7 @@ jobs:
       - name: Resolve and build Vyuh packages
         run: |
           bun install --frozen-lockfile
+          bun run studio:check-sources
           bun run studio:packages
       - name: Build the repository demo Studio
         if: matrix.studio == '7.0.0'

@@ -1,6 +1,7 @@
 import { set, StringInputProps, unset, useClient } from 'sanity';
 import { ReactElement, useCallback, useEffect, useState } from 'react';
-import { Autocomplete, Box, Card, Flex, Stack, Text } from '@sanity/ui';
+import { Box, Card, Flex, Stack, Text } from '@sanity/ui';
+import { Autocomplete } from '@sanity/ui/autocomplete';
 import { DocumentIcon } from '@sanity/icons/Document';
 import { LinkIcon } from '@sanity/icons/Link';
 import { SearchIcon } from '@sanity/icons/Search';

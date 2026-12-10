@@ -25,12 +25,12 @@ dependencies:
   vyuh_core: ^3.5.0
   vyuh_extension_content: ^3.1.0
 
-  material_ui: ^1.1.0
+  material_ui: ^1.13.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
-  build_runner: ^2.4.6
+  build_runner: ^2.16.2
   json_serializable: ^6.8.0
   mocktail: ^1.0.4
 
