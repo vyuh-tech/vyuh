@@ -1,3 +1,7 @@
+## 3.5.1
+
+ - **FIX**(vyuh_core): avoid rendering a duplicate `Restart app` action on startup failures when the primary retry button already restarts the app.
+
 ## 3.5.0
 
  - **FEAT**: require Dart 3.14 and Flutter 3.50, with dependencies at latest.

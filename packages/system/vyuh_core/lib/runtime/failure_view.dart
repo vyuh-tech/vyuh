@@ -145,8 +145,13 @@ class FailurePage extends StatelessWidget {
     final failure = VyuhFailureScope.maybeOf(context);
     final canGoBack = FailureActions.canGoBack(context);
     final canGoHome = FailureActions.canGoHome(context, failure);
+    final primaryIsRestart =
+        onRetry != null &&
+        (failure?.kind == FailureKind.init ||
+            retryLabel == VyuhStrings.current.restartApp);
     final restart =
-        showRestart || FailureActions.needsRestart(context, failure);
+        !primaryIsRestart &&
+        (showRestart || FailureActions.needsRestart(context, failure));
 
     return Scaffold(
       appBar: AppBar(
@@ -300,32 +305,41 @@ class FailureCard extends StatelessWidget {
                 ),
               ],
               if (onRetry != null || showRestart)
-                Padding(
-                  padding: const EdgeInsets.only(left: 24, top: 8),
-                  child: Wrap(
-                    spacing: 8,
-                    children: [
-                      if (onRetry != null)
-                        TextButton.icon(
-                          style: TextButton.styleFrom(
-                            foregroundColor: foreground,
-                          ),
-                          onPressed: onRetry,
-                          icon: const Icon(Icons.refresh_rounded),
-                          label: Text(
-                            retryLabel ?? VyuhStrings.current.tryAgain,
-                          ),
-                        ),
-                      if (showRestart)
-                        TextButton(
-                          style: TextButton.styleFrom(
-                            foregroundColor: foreground,
-                          ),
-                          onPressed: FailureActions.restart,
-                          child: Text(VyuhStrings.current.restartApp),
-                        ),
-                    ],
-                  ),
+                Builder(
+                  builder: (_) {
+                    final inlinePrimaryIsRestart =
+                        onRetry != null &&
+                        retryLabel == VyuhStrings.current.restartApp;
+                    final renderRestart =
+                        showRestart && !inlinePrimaryIsRestart;
+                    return Padding(
+                      padding: const EdgeInsets.only(left: 24, top: 8),
+                      child: Wrap(
+                        spacing: 8,
+                        children: [
+                          if (onRetry != null)
+                            TextButton.icon(
+                              style: TextButton.styleFrom(
+                                foregroundColor: foreground,
+                              ),
+                              onPressed: onRetry,
+                              icon: const Icon(Icons.refresh_rounded),
+                              label: Text(
+                                retryLabel ?? VyuhStrings.current.tryAgain,
+                              ),
+                            ),
+                          if (renderRestart)
+                            TextButton(
+                              style: TextButton.styleFrom(
+                                foregroundColor: foreground,
+                              ),
+                              onPressed: FailureActions.restart,
+                              child: Text(VyuhStrings.current.restartApp),
+                            ),
+                        ],
+                      ),
+                    );
+                  },
                 ),
               if (kDebugMode && error != null)
                 _FailureDetails(

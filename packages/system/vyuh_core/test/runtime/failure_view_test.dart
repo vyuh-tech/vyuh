@@ -168,7 +168,9 @@ void main() {
       },
     );
 
-    testWidgets('restarts from its primary button', (tester) async {
+    testWidgets('shows a single Restart app button and restarts cleanly', (
+      tester,
+    ) async {
       final attempts = <int>[];
       vc.runApp(features: () => [flaky(attempts)]);
       await vc.vyuh.getReady(tester);
@@ -176,6 +178,8 @@ void main() {
 
       expect(find.text('The app could not start'), findsOneWidget);
       expect(find.text('Go home'), findsNothing);
+      expect(find.text('Restart app'), findsOneWidget);
+      expect(find.widgetWithText(TextButton, 'Restart app'), findsNothing);
 
       await tester.tap(find.widgetWithText(FilledButton, 'Restart app'));
       await _settleRestart(tester);
@@ -184,17 +188,42 @@ void main() {
       expect(find.text('page /'), findsOneWidget);
     });
 
-    testWidgets('restarts from its fallback action', (tester) async {
-      final attempts = <int>[];
-      vc.runApp(features: () => [flaky(attempts)]);
+    testWidgets('shows fallback Restart app when no primary retry is provided', (
+      tester,
+    ) async {
+      var inits = 0;
+      vc.runApp(
+        features: () => [
+          feature(
+            'app',
+            init: () async => inits++,
+            routes: [
+              _build(
+                '/',
+                (_) => vc.VyuhFailureScope(
+                  failure: const vc.VyuhFailure(
+                    kind: vc.FailureKind.init,
+                    title: 'Broken',
+                  ),
+                  child: Builder(
+                    builder: (context) => vc.vyuh.widgetBuilder.routeErrorView(
+                      context,
+                      title: 'Broken',
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      );
       await vc.vyuh.getReady(tester);
       await tester.pumpAndSettle();
 
+      expect(find.text('Restart app'), findsOneWidget);
       await tester.tap(find.widgetWithText(TextButton, 'Restart app'));
       await _settleRestart(tester);
-
-      expect(attempts, hasLength(2));
-      expect(find.text('page /'), findsOneWidget);
+      expect(inits, 2);
     });
   });
 }
